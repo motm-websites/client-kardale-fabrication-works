@@ -372,15 +372,17 @@
       padding: var(--section-pad);
       background: var(--canvas);
     }
+    .gallery-inner { max-width: 1240px; margin: 0 auto; }
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
     .gallery-item {
       border-radius: var(--radius-lg); overflow: hidden;
       position: relative;
       background: var(--border);
+      aspect-ratio: 4/3;
     }
     .gallery-item img {
       width: 100%; height: 100%; object-fit: cover;
@@ -388,20 +390,6 @@
       display: block;
     }
     .gallery-item:hover img { transform: scale(1.04); }
-    .gallery-item-1 { grid-column: span 8; aspect-ratio: 16/9; }
-    .gallery-item-2 { grid-column: span 4; aspect-ratio: 4/3; }
-
-    /* placeholder tiles */
-    .gallery-placeholder {
-      border-radius: var(--radius-lg);
-      background: var(--border);
-      aspect-ratio: 4/3;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--text-secondary); font-size: 0.8rem; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase;
-    }
-    .gallery-item-sm { grid-column: span 4; }
-    .gallery-item-md { grid-column: span 6; }
     .gallery-caption {
       position: absolute; bottom: 0; left: 0; right: 0;
       background: linear-gradient(to top, rgba(10,8,6,0.75), transparent);
@@ -411,10 +399,16 @@
       transition: opacity 0.3s;
     }
     .gallery-item:hover .gallery-caption { opacity: 1; }
+    .gallery-note {
+      text-align: center; margin-top: 24px;
+      font-size: 0.85rem; color: var(--text-secondary);
+    }
 
-    @media (max-width: 760px) {
-      .gallery-item-1, .gallery-item-2,
-      .gallery-item-sm, .gallery-item-md { grid-column: span 12; }
+    @media (max-width: 960px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .gallery-grid { grid-template-columns: 1fr; }
     }
 
     /* ─────────────────────────────────────────
@@ -801,6 +795,21 @@
     #nav .nav-mobile-drawer a:hover {
       color: var(--brand-accent, #c62828);
     }
+    /* Over the dark hero (before scrolling): light text */
+    #nav:not(.scrolled) .nav-wordmark,
+    #nav:not(.scrolled) .nav-links a:not(.nav-cta) {
+      color: #ffffff;
+    }
+    #nav:not(.scrolled) .nav-links a:not(.nav-cta):hover {
+      color: #ffffff;
+      background: rgba(255,255,255,0.14);
+    }
+    #nav:not(.scrolled) .nav-hamburger span {
+      background: #ffffff;
+    }
+    #nav:not(.scrolled) .nav-hamburger:hover {
+      background: rgba(255,255,255,0.14);
+    }
     @media (max-width: 768px) {
       #nav .nav-links {
         display: none;
@@ -1054,7 +1063,7 @@
          GALLERY
     ═══════════════════════════════════════ -->
     <section id="our-work" class="gallery-section" aria-labelledby="gallery-heading">
-      <div style="max-width:1240px;margin:0 auto;">
+      <div class="gallery-inner">
         <div class="section-header centered">
           <span class="section-kicker">Our Work</span>
           <h2 class="section-heading reveal" id="gallery-heading">See the Work We Have Done</h2>
@@ -1062,55 +1071,55 @@
         </div>
 
         <div class="gallery-grid">
-          <div class="gallery-item gallery-item-1 reveal">
+          <div class="gallery-item reveal">
             <img src="assets/Shed-Project-1.jpeg"
                  alt="Completed fabrication work — safety doors, shutters, grills and racks at the Kardale workshop"
                  loading="lazy" width="1920" height="1080">
             <div class="gallery-caption">Shed-Project-1</div>
           </div>
-          <div class="gallery-item gallery-item-1 reveal">
+          <div class="gallery-item reveal">
             <img src="assets/Shed-Project-2.jpeg"
                  alt="Completed fabrication work — safety doors, shutters, grills and racks at the Kardale workshop"
                  loading="lazy" width="1920" height="1080">
             <div class="gallery-caption">Shed-Project-2</div>
           </div>
-          <div class="gallery-item gallery-item-1 reveal">
+          <div class="gallery-item reveal">
             <img src="assets/Shed-Project-3.jpeg"
                  alt="Completed fabrication work — safety doors, shutters, grills and racks at the Kardale workshop"
                  loading="lazy" width="1920" height="1080">
             <div class="gallery-caption">Shed-Project-3</div>
           </div>
-          <div class="gallery-item gallery-item-1 reveal">
+          <div class="gallery-item reveal">
             <img src="assets/Shed-Project-4.jpeg"
                  alt="Completed fabrication work — safety doors, shutters, grills and racks at the Kardale workshop"
                  loading="lazy" width="1920" height="1080">
             <div class="gallery-caption">Shed-Project-4</div>
           </div>
-          <div class="gallery-item gallery-item-2 reveal reveal-delay-1">
+          <div class="gallery-item reveal">
             <img src="assets/Railing.jpeg"
                  alt="Fabricated steel channel gate at a residential compound entrance"
                  loading="lazy" width="1200" height="900">
             <div class="gallery-caption">Railing</div>
           </div>
-          <div class="gallery-item gallery-item-2 reveal reveal-delay-1">
+          <div class="gallery-item reveal">
             <img src="assets/Rolling-Shutter.jpeg"
                  alt="Fabricated steel channel gate at a residential compound entrance"
                  loading="lazy" width="1200" height="900">
             <div class="gallery-caption">Rolling Shutter</div>
           </div>
-          <div class="gallery-item gallery-item-2 reveal reveal-delay-1">
+          <div class="gallery-item reveal">
             <img src="assets/Safety-Door-1.jpeg"
                  alt="Fabricated steel channel gate at a residential compound entrance"
                  loading="lazy" width="1200" height="900">
             <div class="gallery-caption">Safety Door 1</div>
           </div>
-          <div class="gallery-item gallery-item-2 reveal reveal-delay-1">
+          <div class="gallery-item reveal">
             <img src="assets/Safety-Door-2.jpeg"
                  alt="Fabricated steel channel gate at a residential compound entrance"
                  loading="lazy" width="1200" height="900">
             <div class="gallery-caption">Safety Door 2</div>
           </div>
-          <div class="gallery-item gallery-item-2 reveal reveal-delay-1">
+          <div class="gallery-item reveal">
             <img src="assets/gate.jpeg"
                  alt="Fabricated steel channel gate at a residential compound entrance"
                  loading="lazy" width="1200" height="900">
@@ -1118,7 +1127,7 @@
           </div>
         </div>
 
-        <p style="text-align:center;margin-top:24px;font-size:0.85rem;color:var(--text-secondary);">
+        <p class="gallery-note">
           Call us to see more examples and discuss your requirements.
         </p>
       </div>
